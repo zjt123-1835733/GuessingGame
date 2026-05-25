@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Juntao Zhong">
+    <title>Guessing Game</title>
+</head>
+<body>
+    <p>Secret Number (For testing): <span id="demo"></span></p>
+
+    <script>
+        // decide whether to play again
+        let playAgain = true;
+
+        // outer loop allows user to play again
+        while (playAgain) {
+            
+            let randomNumber = Math.floor(Math.random() * 10) + 1;
+            document.getElementById("demo").innerHTML = randomNumber;
+            console.log( randomNumber); 
+
+            let guessCount = 0;
+            let guessedCorrectly = false;
+            let message = "Guess a Number between 1 and 10.";
+
+            // inner loop
+            while (!guessedCorrectly) {
+                // guess prompt
+                let userGuess = prompt(message);
+
+                // if user hit cancel, exit game
+                if (userGuess === null) {
+                    playAgain = false;
+                    break;
+                }
+
+                userGuess = parseInt(userGuess);
+                guessCount++; 
+                
+                // check result
+                if (userGuess === randomNumber) {
+                    prompt("You guessed it in " + guessCount + " guesses!");
+                    guessedCorrectly = true; 
+                } else if (userGuess > randomNumber) {
+                    message = "Your guess was too high, guess again.";
+                } else  {
+                    message = "Your guess was too low, guess again.";
+                } 
+            }
+
+            if (guessedCorrectly) {
+                let replayResponse = prompt("Do you want to play again? (yes/no)");
+                if (replayResponse === null || replayResponse.toLowerCase() !== 'yes') {
+                    playAgain = false; // exit outer loop
+                }
+            }
+        }
+    </script>
+</body>
+</html>
